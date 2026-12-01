@@ -25,7 +25,7 @@ jobs:
   # artifact.
   # ---------------------------------------------------------------------------
   build:
-    runs-on: ubuntu-latest           # GitHub-hosted runner. Self-hosted: [self-hosted, local]
+    runs-on: [self-hosted, local]    # our runner in Docker. GitHub-hosted: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,7 +51,7 @@ jobs:
   # ---------------------------------------------------------------------------
   test:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, local]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -74,7 +74,7 @@ jobs:
   deploy:
     needs: [build, test]
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, local]
     permissions:
       pages: write
       id-token: write
